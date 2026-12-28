@@ -11,6 +11,16 @@ checks that your latest release has an `.hpkg`, has Spritz Depot validate the li
 you, and publishes it only when you say yes. The listing follows your GitHub releases, so new
 versions appear in the catalog by themselves.
 
+## What it looks like
+
+Claude shows the listing the server validated and asks before anything goes live:
+
+![The listing Claude shows before publishing: app id, summary, description, category, licence, icon, screenshots and packages](docs/preview.jpg)
+
+After you say yes, it publishes and checks the result from the public side:
+
+![Claude's report after publishing: the app page link, the install links it checked and the images](docs/published.jpg)
+
 ## What you need
 
 - Claude Code.
