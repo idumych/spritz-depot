@@ -53,7 +53,7 @@ in output. A `401` means it expired: ask for a fresh one.
      "homepage": "https://github.com/idumych/folio",
      "license": "MIT",
      "icon": "https://raw.githubusercontent.com/idumych/folio/main/packaging/appimage/icon.png",
-     "screenshots": "https://raw.githubusercontent.com/idumych/folio/main/docs/hero.png, https://.../renku.png, https://.../linux.png",
+     "screenshots": "https://.../docs/hero.png, https://.../renku.png, https://.../linux.png",
      "categories": "productivity",
      "author_name": "idumych",
      "author_contact": "https://github.com/idumych",
@@ -75,13 +75,17 @@ in output. A `401` means it expired: ask for a fresh one.
    - **icon / screenshots**: `raw.githubusercontent.com` URLs on the default branch that
      answer `200` (check each with `curl -sI`); the server fetches the icon and refuses
      a broken one. PNG or HVIF.
-   - **Every new app (the user's rule): the banner first, then at least 2 screenshots.**
-     The banner is the README banner, `docs/hero.png` (made with the `readme-banner`
-     skill); after it come real screenshots, the Haiku/Renku build's first. No banner, or
-     fewer than 2 screenshots in the repo → stop and tell the user. Offer to draw the
-     banner with `readme-banner` or take the screenshots, then commit and push them
-     before publishing, since the listing points at files on GitHub. An update keeps
-     the listing's screenshots unless the user asks otherwise.
+   - **Images, in this order: a banner if there is one, then screenshots.** A banner is a
+     wide promo image at the top of the README or named like `hero`/`banner`/`header`
+     (`docs/hero.png` when it was made with the `readme-banner` skill). Most apps have none:
+     then the listing is screenshots only, and that's fine. Don't stop, don't make one
+     unasked; one line in the preview says a banner can be added later (offer
+     `readme-banner` only if it's installed). Never use a logo or the icon as the banner.
+   - **Screenshots**: real ones of the running app, the Haiku/Renku build's first, at
+     least 2 if the repo has them. Fewer (or none) → say so in the preview and offer to
+     take some; publish with what there is if the user says go. Images you add must be
+     committed and pushed before publishing, since the listing points at files on GitHub.
+     An update keeps the listing's images unless the user asks otherwise.
    - **architectures**: only those with a matching asset in the latest release
      (`x86_64`, `x86_gcc2`, `arm64`, …). Renku's arm64 `.hpkg` counts.
    - **source `github-latest`** follows each new GitHub release by itself, so a release
