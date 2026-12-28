@@ -23,7 +23,9 @@ After you say yes, it publishes and checks the result from the public side:
 
 ## What you need
 
-- Claude Code.
+- An AI agent that reads `SKILL.md` skills and can run shell commands: Claude Code, Qwen4 or
+  another capable agent. One without skill support can take `SKILL.md` as its instructions.
+- `curl`, `python3` and the GitHub CLI (`gh`, logged in), which the skill runs.
 - A Spritz Depot account ([sign up](https://spritzdepot.desktoponfire.com/login)).
 - The app on GitHub, with a release that has an `.hpkg` attached for each architecture, named
   like `myapp-1.0-1-x86_64.hpkg`.
@@ -38,7 +40,8 @@ After you say yes, it publishes and checks the result from the public side:
 git clone https://github.com/idumych/spritz-depot ~/.claude/skills/spritz-depot
 ```
 
-Start a new Claude Code session so it picks the skill up.
+Start a new Claude Code session so it picks the skill up. For another agent, clone it into that
+agent's skills folder instead.
 
 ### 2. Copy your access token
 
