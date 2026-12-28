@@ -1,30 +1,30 @@
 # spritz-depot
 
-A [Claude Code](https://claude.com/claude-code) skill that lists your Haiku or Renku OS app in
+An agent skill that lists your Haiku or Renku OS app in
 [Spritz Depot](https://spritzdepot.desktoponfire.com), the catalog of Haiku-family apps, from one
 prompt:
 
 > add MyApp to Spritz Depot
 
-Claude reads your app's GitHub repo (README, description, licence, icon, banner, screenshots),
+Your AI agent reads your app's GitHub repo (README, description, licence, icon, banner, screenshots),
 checks that your latest release has an `.hpkg`, has Spritz Depot validate the listing, shows it to
 you, and publishes it only when you say yes. The listing follows your GitHub releases, so new
 versions appear in the catalog by themselves.
 
 ## What it looks like
 
-Claude shows the listing the server validated and asks before anything goes live:
+The agent shows the listing the server validated and asks before anything goes live:
 
-![The listing Claude shows before publishing: app id, summary, description, category, licence, icon, screenshots and packages](docs/preview.jpg)
+![The listing the agent shows before publishing: app id, summary, description, category, licence, icon, screenshots and packages](docs/preview.jpg)
 
 After you say yes, it publishes and checks the result from the public side:
 
-![Claude's report after publishing: the app page link, the install links it checked and the images](docs/published.jpg)
+![The agent's report after publishing: the app page link, the install links it checked and the images](docs/published.jpg)
 
 ## What you need
 
 - An AI agent that reads `SKILL.md` skills and can run shell commands: Claude Code, Qwen4 or
-  another capable agent. One without skill support can take `SKILL.md` as its instructions.
+  another capable agent.
 - `curl`, `python3` and the GitHub CLI (`gh`, logged in), which the skill runs.
 - A Spritz Depot account ([sign up](https://spritzdepot.desktoponfire.com/login)).
 - The app on GitHub, with a release that has an `.hpkg` attached for each architecture, named
@@ -36,12 +36,14 @@ After you say yes, it publishes and checks the result from the public side:
 
 ### 1. Install the skill
 
+Clone it into your agent's skills folder, for example for Claude Code:
+
 ```
 git clone https://github.com/idumych/spritz-depot ~/.claude/skills/spritz-depot
 ```
 
-Start a new Claude Code session so it picks the skill up. For another agent, clone it into that
-agent's skills folder instead.
+Then start a new session so the agent picks the skill up. An agent without skill support can be
+given `SKILL.md` as its instructions.
 
 ### 2. Copy your access token
 
@@ -50,11 +52,11 @@ agent's skills folder instead.
    is at the top).
 3. Under **Your access token**, press the copy button.
 
-The token lasts 7 days. When it expires Claude tells you; copy a fresh one the same way.
+The token lasts 7 days. When it expires the agent tells you; copy a fresh one the same way.
 
 ### 3. Save the token
 
-In a normal terminal (not Claude Code's `!` prompt, which can't take a paste), run:
+In a normal terminal (not a command prompt inside your agent, which usually can't take a paste), run:
 
 ```
 mkdir -p ~/.config/spritz-depot; cat > ~/.config/spritz-depot/token; chmod 600 ~/.config/spritz-depot/token
@@ -67,7 +69,7 @@ line, and never prints it.
 
 ### 4. Check it works
 
-Ask Claude "which of my apps are on Spritz Depot?" It answers with a list (empty if you haven't
+Ask your agent "which of my apps are on Spritz Depot?" It answers with a list (empty if you haven't
 published anything yet).
 
 ## Using it
@@ -79,18 +81,18 @@ Ask in plain words:
 - "is MyApp on Spritz Depot?"
 - "take MyApp off Spritz Depot"
 
-Nothing is published, changed or removed until you confirm what Claude shows you.
+Nothing is published, changed or removed until you confirm what the agent shows you.
 
 ## Good to know
 
 - An account holds a limited number of apps (20 by default). Updates don't count.
 - An app's id (`io.github.<your-user>.<app>`) belongs to whoever publishes it first.
 - Images must be pushed to GitHub before publishing: the listing links to them there.
-- Spritz Depot's messages are mostly in Italian; Claude translates them.
+- Spritz Depot's messages are mostly in Italian; the agent translates them.
 
 ## Files
 
-- `SKILL.md`: what Claude follows.
+- `SKILL.md`: the instructions the agent follows.
 - `scripts/spritz.sh`: the calls to Spritz Depot's API (`check`, `publish`, `mine`, `show`,
   `public`, `withdraw`). Run it with no arguments for help.
 
