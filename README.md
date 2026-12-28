@@ -1,13 +1,86 @@
 # spritz-depot
 
-A Claude Code skill: add an app to [Spritz Depot](https://spritzdepot.desktoponfire.com), the federated catalog of Haiku and Renku OS apps, or update its listing, from one prompt ("add PowerMesh to Spritz Depot"). It builds the listing from the app's GitHub repo (README, `haiku-app.env`, licence, banner and screenshots), checks the release's `.hpkg` assets, has the server validate it, shows it to you, and publishes only when you say so. See `SKILL.md`.
+A [Claude Code](https://claude.com/claude-code) skill that lists your Haiku or Renku OS app in
+[Spritz Depot](https://spritzdepot.desktoponfire.com), the catalog of Haiku-family apps, from one
+prompt:
 
-Install: clone into `~/.claude/skills/spritz-depot`.
+> add MyApp to Spritz Depot
 
-Needs a Spritz Depot account. Save its access token (from **My data** on the site; it lasts 7 days) in your own terminal:
+Claude reads your app's GitHub repo (README, description, licence, icon, banner, screenshots),
+checks that your latest release has an `.hpkg`, has Spritz Depot validate the listing, shows it to
+you, and publishes it only when you say yes. The listing follows your GitHub releases, so new
+versions appear in the catalog by themselves.
+
+## What you need
+
+- Claude Code.
+- A Spritz Depot account ([sign up](https://spritzdepot.desktoponfire.com/login)).
+- The app on GitHub, with a release that has an `.hpkg` attached for each architecture, named
+  like `myapp-1.0-1-x86_64.hpkg`.
+- Screenshots of the app in the repo (two or more is best). A banner image is optional: if the
+  repo has one, it goes first.
+
+## Setup
+
+### 1. Install the skill
+
+```
+git clone https://github.com/idumych/spritz-depot ~/.claude/skills/spritz-depot
+```
+
+Start a new Claude Code session so it picks the skill up.
+
+### 2. Copy your access token
+
+1. Log in at https://spritzdepot.desktoponfire.com/login.
+2. Click **My data** in the top menu ("I miei dati" if the site is in Italian; the language menu
+   is at the top).
+3. Under **Your access token**, press the copy button.
+
+The token lasts 7 days. When it expires Claude tells you; copy a fresh one the same way.
+
+### 3. Save the token
+
+In a normal terminal (not Claude Code's `!` prompt, which can't take a paste), run:
 
 ```
 mkdir -p ~/.config/spritz-depot; cat > ~/.config/spritz-depot/token; chmod 600 ~/.config/spritz-depot/token
 ```
 
-Paste the token, press Enter, then Ctrl-D. `scripts/spritz.sh` passes it to the API on stdin, never on a command line.
+It waits without a prompt: paste the token, press **Enter**, then **Ctrl-D**.
+
+Treat the token like a password. The skill passes it to Spritz Depot on stdin, never on a command
+line, and never prints it.
+
+### 4. Check it works
+
+Ask Claude "which of my apps are on Spritz Depot?" It answers with a list (empty if you haven't
+published anything yet).
+
+## Using it
+
+Ask in plain words:
+
+- "add MyApp to Spritz Depot"
+- "update MyApp's Spritz listing with the new screenshots"
+- "is MyApp on Spritz Depot?"
+- "take MyApp off Spritz Depot"
+
+Nothing is published, changed or removed until you confirm what Claude shows you.
+
+## Good to know
+
+- An account holds a limited number of apps (20 by default). Updates don't count.
+- An app's id (`io.github.<your-user>.<app>`) belongs to whoever publishes it first.
+- Images must be pushed to GitHub before publishing: the listing links to them there.
+- Spritz Depot's messages are mostly in Italian; Claude translates them.
+
+## Files
+
+- `SKILL.md`: what Claude follows.
+- `scripts/spritz.sh`: the calls to Spritz Depot's API (`check`, `publish`, `mine`, `show`,
+  `public`, `withdraw`). Run it with no arguments for help.
+
+## Licence
+
+MIT
