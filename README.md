@@ -27,7 +27,7 @@ After you say yes, it publishes and checks the result from the public side:
   another capable agent.
 - `curl`, `python3` and the GitHub CLI (`gh`, logged in), which the skill runs.
 - A Spritz Depot account ([sign up](https://spritzdepot.desktoponfire.com/login)).
-- The app on GitHub, with a release that has an `.hpkg` attached for each architecture, named
+- The app on GitHub or Codeberg, with a release that has an `.hpkg` attached for each architecture, named
   like `myapp-1.0-1-x86_64.hpkg`.
 - Screenshots of the app in the repo (two or more is best). A banner image is optional: if the
   repo has one, it goes first.
@@ -79,22 +79,25 @@ Ask in plain words:
 - "add MyApp to Spritz Depot"
 - "update MyApp's Spritz listing with the new screenshots"
 - "is MyApp on Spritz Depot?"
+- "check MyApp for a new release"
 - "take MyApp off Spritz Depot"
 
 Nothing is published, changed or removed until you confirm what the agent shows you.
 
 ## Good to know
 
-- An account holds a limited number of apps (20 by default). Updates don't count.
+- An account starts with room for 10 apps; the limit rises to 25, 50 and 100 as your apps reach
+  25, 50 and 100 different people. Updates don't count.
 - An app's id (`io.github.<your-user>.<app>`) belongs to whoever publishes it first.
 - Images must be pushed to GitHub before publishing: the listing links to them there.
-- Spritz Depot's messages are mostly in Italian; the agent translates them.
+- New releases show up in the catalog within an hour; ask "check MyApp for a new release" to
+  have it looked up now.
 
 ## Files
 
 - `SKILL.md`: the instructions the agent follows.
-- `scripts/spritz.sh`: the calls to Spritz Depot's API (`check`, `publish`, `mine`, `show`,
-  `public`, `withdraw`). Run it with no arguments for help.
+- `scripts/spritz.sh`: the calls to Spritz Depot's API (`fromrepo`, `checkid`, `check`,
+  `publish`, `mine`, `show`, `refresh`, `public`, `withdraw`). Run it with no arguments for help.
 
 ## Licence
 
